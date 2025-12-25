@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard Big Data E-Commerce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body
+    class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-white"
+  >
+    <!-- Background Glow -->
+    <div class="fixed inset-0 -z-10">
+      <div
+        class="absolute w-[500px] h-[500px] bg-white/10 blur-3xl rounded-full top-10 left-10"
+      ></div>
+      <div
+        class="absolute w-[600px] h-[600px] bg-white/5 blur-3xl rounded-full bottom-0 right-10"
+      ></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <!-- Judul -->
+      <h1 class="text-4xl font-bold text-center mb-10 tracking-wide">
+        📊 Dashboard Big Data E-Commerce
+      </h1>
+
+      <!-- GRID -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Pendapatan -->
+        <div
+          class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 shadow-2xl"
+        >
+          <h2 class="text-gray-300 text-lg mb-3">Total Pendapatan</h2>
+          <h1 class="text-5xl font-extrabold tracking-tight">
+            Rp {{ "{:,.0f}".format(data.revenue) }}
+          </h1>
+        </div>
+
+        <!-- Jumlah Transaksi -->
+        <div
+          class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 shadow-2xl"
+        >
+          <h2 class="text-gray-300 text-lg mb-3">Jumlah Transaksi</h2>
+          <h1 class="text-5xl font-extrabold tracking-tight">
+            {{ data.orders }}
+          </h1>
+        </div>
+
+        <!-- Kategori Terlaris -->
+        <div
+          class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-2xl"
+        >
+          <h2 class="text-xl mb-4 text-gray-200">5 Kategori Produk Terlaris</h2>
+
+          <div class="overflow-hidden rounded-xl border border-white/20">
+            <table class="w-full text-sm">
+              <thead class="bg-white/20 text-gray-200">
+                <tr>
+                  <th class="p-3 text-left">Kategori</th>
+                  <th class="p-3 text-right">Total Pendapatan</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for c in data.top_categories %}
+                <tr class="hover:bg-white/10 transition">
+                  <td class="p-3 border-t border-white/10">
+                    {{ c.product_category }}
+                  </td>
+                  <td class="p-3 border-t border-white/10 text-right">
+                    Rp {{ "{:,.0f}".format(c['sum(total_amount)']) }}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tren Bulanan -->
+        <div
+          class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-2xl"
+        >
+          <h2 class="text-xl mb-4 text-gray-200">
+            Tren Pendapatan Bulanan 2025
+          </h2>
+
+          <div class="overflow-hidden rounded-xl border border-white/20">
+            <table class="w-full text-sm">
+              <thead class="bg-white/20 text-gray-200">
+                <tr>
+                  <th class="p-3 text-left">Bulan</th>
+                  <th class="p-3 text-right">Pendapatan</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for m in data.monthly_trend %}
+                <tr class="hover:bg-white/10 transition">
+                  <td class="p-3 border-t border-white/10">{{ m.month }}</td>
+                  <td class="p-3 border-t border-white/10 text-right">
+                    Rp {{ "{:,.0f}".format(m['sum(total_amount)']) }}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Statistik Deskriptif -->
+        <div
+          class="md:col-span-2 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-2xl"
+        >
+          <h2 class="text-xl mb-4 text-gray-200">Statistik Deskriptif Data</h2>
+
+          <div class="overflow-hidden rounded-xl border border-white/20">
+            <table class="w-full text-sm">
+              <thead class="bg-white/20 text-gray-200">
+                <tr>
+                  <th class="p-3 text-left">Metode</th>
+                  <th class="p-3 text-right">Harga</th>
+                  <th class="p-3 text-right">Jumlah</th>
+                  <th class="p-3 text-right">Total Transaksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for s in data.stats %}
+                <tr class="hover:bg-white/10 transition">
+                  <td class="p-3 border-t border-white/10">
+                    {{ s['summary'] }}
+                  </td>
+                  <td class="p-3 border-t border-white/10 text-right">
+                    {{ s['price'] }}
+                  </td>
+                  <td class="p-3 border-t border-white/10 text-right">
+                    {{ s['quantity'] }}
+                  </td>
+                  <td class="p-3 border-t border-white/10 text-right">
+                    {{ s['total_amount'] }}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
